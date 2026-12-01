@@ -344,6 +344,6 @@ transition(function(){scene.classList.add('on')},function(){content.classList.re
 var wasHidden=false;
 document.addEventListener('visibilitychange',function(){if(document.hidden)wasHidden=true;else if(wasHidden)location.reload()});
 window.addEventListener('obsSourceActiveChanged',function(e){if(e.detail&&e.detail.active===true&&wasHidden)location.reload();if(e.detail&&e.detail.active===false)wasHidden=true});
-
-if(/debug/.test(location.search)){var dd=document.createElement('div');dd.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:999;background:#f00;color:#fff;font:900 60px Barlow;padding:20px';document.body.appendChild(dd);setInterval(function(){dd.textContent=innerWidth+'x'+innerHeight+' dpr'+devicePixelRatio+' sx'+document.documentElement.scrollLeft},500)}
+// vertical: shrink the 1080x1920 screen to fit whatever window the app gives (TikTok LIVE Studio caps the height)
+if(document.documentElement.className==='v'){var vf=function(){var s=Math.min(innerWidth/1080,innerHeight/1920);var b=document.body.style;b.transformOrigin='0 0';b.transform='translate('+((innerWidth-1080*s)/2)+'px,'+((innerHeight-1920*s)/2)+'px) scale('+s+')'};document.documentElement.style.background='#05070d';document.documentElement.style.width='100%';document.documentElement.style.height='100%';vf();addEventListener('resize',vf)}
 </script></body></html>
