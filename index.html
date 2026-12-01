@@ -344,4 +344,6 @@ transition(function(){scene.classList.add('on')},function(){content.classList.re
 var wasHidden=false;
 document.addEventListener('visibilitychange',function(){if(document.hidden)wasHidden=true;else if(wasHidden)location.reload()});
 window.addEventListener('obsSourceActiveChanged',function(e){if(e.detail&&e.detail.active===true&&wasHidden)location.reload();if(e.detail&&e.detail.active===false)wasHidden=true});
+
+if(/debug/.test(location.search)){var dd=document.createElement('div');dd.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:999;background:#f00;color:#fff;font:900 60px Barlow;padding:20px';document.body.appendChild(dd);setInterval(function(){dd.textContent=innerWidth+'x'+innerHeight+' dpr'+devicePixelRatio+' sx'+document.documentElement.scrollLeft},500)}
 </script></body></html>
