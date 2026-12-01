@@ -1,0 +1,347 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Stream Screen</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800;900&family=Barlow:wght@500;700;800&display=swap" rel="stylesheet">
+<script>
+var HANDLE='@lurfeees';
+var POSTS=[
+ {views:'158.3K',img:'tiktok/post1.jpg'},
+ {views:'49.3K',img:'tiktok/post2.jpg'},
+ {views:'24.3K',img:'tiktok/post3.jpg'},
+ {views:'14.4K',img:'tiktok/post4.jpg'},
+ {views:'9.2K',img:'tiktok/post5.jpg'},
+ {views:'5.9K',img:'tiktok/post6.jpg'}
+];
+var WEB_SECONDS=9, TIKTOK_SECONDS=12;   // how long each one shows before switching
+</script>
+<style>
+:root{--ink:#0b0e13;--navy:#0b1729;--muted:#9fb0c4;--accent:#22d3ee;--flare:#a5c8ff;--snow:#eaf3ff}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;color:var(--snow);font-family:Barlow,"Segoe UI",sans-serif;background:#05070d}
+/* background (fades in after the logo arrives) */
+.scene{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
+.scene.on{opacity:1}
+.bg{position:absolute;inset:0;background:radial-gradient(38% 70% at 50% -8%,#5d7896 0%,#2a3b52 30%,transparent 70%),radial-gradient(60% 40% at 50% 105%,#3b4d63 0%,transparent 70%),linear-gradient(180deg,#0b1220,#070b14 60%,#0d1420)}
+.beam{position:absolute;left:50%;top:-10%;width:900px;height:120%;margin-left:-450px;background:conic-gradient(from 180deg at 50% 0%,transparent 160deg,#b9d4ff1c 172deg,#d8e8ff26 180deg,#b9d4ff1c 188deg,transparent 200deg);animation:beam 8s ease-in-out infinite;will-change:opacity}
+@keyframes beam{50%{opacity:.6}}
+.ground{position:absolute;left:-10%;right:-10%;bottom:-6%;height:30%;background:radial-gradient(60% 60% at 50% 100%,#c9d8eacc,#8fa3ba55 45%,transparent 75%)}
+.bokeh{position:absolute;inset:0;background:radial-gradient(circle at 12% 22%,#9fc3ff22 0 40px,transparent 41px),radial-gradient(circle at 18% 60%,#9fc3ff18 0 26px,transparent 27px),radial-gradient(circle at 84% 18%,#c9e2ff1e 0 52px,transparent 53px),radial-gradient(circle at 90% 52%,#9fc3ff14 0 30px,transparent 31px),radial-gradient(circle at 70% 8%,#ffffff12 0 22px,transparent 23px),radial-gradient(circle at 30% 10%,#ffffff10 0 34px,transparent 35px)}
+.snow{position:absolute;left:0;top:-1080px;width:100%;height:2160px;will-change:transform;pointer-events:none}
+html.v .snow{top:-1920px;height:3840px}
+.s1{background-image:radial-gradient(#ffffffcc 1.6px,transparent 2px),radial-gradient(#ffffff99 1.2px,transparent 1.6px);background-size:140px 160px,90px 110px;background-position:0 0,40px 60px;animation:fall 16s linear infinite}
+.s2{background-image:radial-gradient(#ffffffee 2.6px,transparent 3.2px);background-size:260px 300px;background-position:70px 20px;animation:fall 10s linear infinite;opacity:.8}
+.s3{background-image:radial-gradient(#ffffff55 4px,transparent 6px);background-size:420px 520px;background-position:200px 90px;animation:fall 7s linear infinite;opacity:.6}
+@keyframes fall{to{transform:translate(-60px,1080px)}}
+html.v .snow{animation-name:fallv}
+@keyframes fallv{to{transform:translate(-60px,1920px)}}
+.blob{position:absolute;border-radius:50%;opacity:.6;will-change:transform}
+.b1{width:700px;height:700px;left:-120px;top:-160px;background:radial-gradient(closest-side,#9ff3ff,#9ff3ff00);}
+.b2{width:640px;height:640px;right:-100px;bottom:-200px;background:radial-gradient(closest-side,#ffc2cd,#ffc2cd00);}
+.b3{width:520px;height:520px;left:44%;top:55%;background:radial-gradient(closest-side,#c7d2fe,#c7d2fe00);opacity:.4;animation:drift1 26s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(160px,120px) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-180px,-90px) scale(1.1)}}
+.lines{position:absolute;inset:-200px;background:repeating-linear-gradient(-24deg,transparent 0 46px,#0b17290a 46px 48px)}
+@keyframes lines{to{transform:translateX(200px)}}
+.dots{position:absolute;inset:0;background-image:radial-gradient(#0b172926 1.6px,transparent 1.8px);background-size:32px 32px;mask-image:radial-gradient(ellipse at 30% 55%,#000 5%,transparent 60%)}
+.grain{position:absolute;inset:0;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* content fades while the logo transition plays */
+.content{position:absolute;inset:0;transition:opacity .5s ease}
+.content.hide{opacity:0}
+.content.dim{opacity:.2}
+/* leaning sides */
+.side{position:absolute;top:0;bottom:0;perspective:1400px}
+.sideL{left:0;width:1060px}
+.sideR{right:0;width:860px}
+.leanL{position:absolute;inset:0;transform:rotateY(14deg) rotateX(5deg) rotateZ(-2deg);transform-origin:0 50%}
+.leanR{position:absolute;inset:0;transform:rotateY(-16deg) rotateX(4deg) rotateZ(2deg);transform-origin:100% 50%}
+@keyframes swayL{50%{transform:rotateY(10deg) rotateX(3deg) rotateZ(-1.5deg)}}
+@keyframes swayR{50%{transform:rotateY(-12deg) rotateX(2deg) rotateZ(1.5deg)}}
+/* 3D logo pieces (shared) */
+.part{position:absolute;inset:0;transform-style:preserve-3d}
+.part svg{position:absolute;inset:0;width:100%;height:100%}
+/* small logo + bio (website panel, top-left) */
+.panel{transition:opacity .6s ease,transform .8s cubic-bezier(.2,1.3,.4,1)}
+.panel:not(.show){opacity:0;pointer-events:none}.panel:not(.show) *{animation-play-state:paused!important}
+.logoWrap{position:absolute;left:150px;top:118px;display:flex;align-items:center;gap:34px;transform:translateX(-60px)}
+.logoWrap.show{transform:none}
+.logo{position:relative;width:170px;height:160px;perspective:900px}.logo:before,.txBox:before{content:'';position:absolute;inset:-35%;border-radius:50%;background:radial-gradient(closest-side,#22d3ee88,#22d3ee33 55%,#22d3ee00)}.logo:after,.txBox:after{content:'';position:absolute;left:5%;right:5%;bottom:-22%;height:22%;border-radius:50%;background:radial-gradient(closest-side,#0b172966,#0b172900)}
+.rock{position:absolute;inset:0;transform-style:preserve-3d;animation:rock 4.5s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotateY(-24deg) rotateX(6deg)}50%{transform:rotateY(24deg) rotateX(-4deg)}}
+.bio .k{font:800 22px Barlow;letter-spacing:4px;color:var(--muted);text-transform:uppercase}
+.bio .h{text-shadow:0 8px 16px #0b172944;font:900 52px/1 "Barlow Condensed";text-transform:uppercase}
+.bio .h span{background:var(--accent);color:var(--navy);padding:0 10px;display:inline-block;transform:rotate(-2deg)}
+.bio .u{margin-top:6px;font:800 22px Barlow;color:var(--snow)}
+.bio .u:before{content:"🔗 "}
+/* website card on the right */
+.web{position:absolute;right:170px;top:50%;width:620px;margin-top:-250px;border-radius:22px;background:#fff;box-shadow:-30px 60px 90px #0b172966,0 0 0 1px #0b172915,0 0 80px #22d3ee55;overflow:hidden;transform:translateY(60px) scale(.94)}
+.web.show{transform:none}
+.web .bar{display:flex;align-items:center;gap:8px;padding:14px 18px;background:#f1f2f5;border-bottom:1px solid #e3e5ea}
+.web .bar i{width:13px;height:13px;border-radius:50%;background:#ff5f57}.web .bar i:nth-child(2){background:#febc2e}.web .bar i:nth-child(3){background:#28c840}
+.web .url{margin-left:14px;flex:1;padding:7px 14px;border-radius:8px;background:#fff;font:700 18px Barlow;color:#555}
+.web .hero{position:relative;height:420px;background:radial-gradient(70% 90% at 60% 40%,#eef0f3,#cfd1d8);display:flex;flex-direction:column;justify-content:center;padding:0 46px}
+.web .hero h2{margin:0;font:900 76px/.9 "Barlow Condensed";text-transform:uppercase;color:var(--navy)}
+.web .hero h2 b{display:inline-block;margin-top:8px;padding:2px 12px;background:#0b0e13;color:#fff}
+.web .hero p{font:700 22px Barlow;color:var(--muted);margin:16px 0 22px}
+.web .cta{align-self:flex-start;padding:14px 28px;border-radius:10px;background:var(--accent);color:var(--navy);font:900 24px Barlow;animation:cta 1.8s ease-in-out infinite}
+@keyframes cta{50%{transform:scale(1.06)}}
+.web .mini{position:absolute;right:40px;top:50px;width:120px;height:113px;perspective:800px}
+/* title */
+.title{position:absolute;left:150px;top:380px;font:900 210px/.86 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase}
+.ln{display:block;white-space:nowrap}
+.ln span{display:inline-block;opacity:0;will-change:transform}
+.ln span.in{animation:drop .7s cubic-bezier(.2,1.6,.4,1) forwards}
+.ln:nth-child(1) span{color:#f2f7ff;text-shadow:0 6px 0 #1b2a3d,0 18px 30px #000c,0 0 40px #b9d4ff55}
+.ln:nth-child(2) span{color:var(--accent);text-shadow:0 6px 0 #0b3a47,0 18px 30px #000c,0 0 50px #22d3eeaa,0 0 110px #22d3ee66}
+@keyframes drop{0%{opacity:0;transform:translateY(-140px) rotate(-14deg) scale(.6)}100%{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes hit{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(-6deg);color:#fff}100%{transform:none}}
+.live{box-shadow:0 14px 26px #000a,0 0 30px #22d3ee33;border:1px solid #ffffff22;position:absolute;left:156px;top:790px;display:inline-flex;gap:12px;align-items:center;padding:12px 22px;border-radius:999px;background:var(--ink);color:#fff;font:800 24px Barlow}
+.live i{width:12px;height:12px;border-radius:50%;background:var(--flare);box-shadow:0 0 12px var(--flare);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.stk{position:absolute;font:900 34px "Barlow Condensed";padding:6px 16px;border-radius:12px;background:#0f1828;color:#fff;box-shadow:0 12px 24px #000a,inset 0 0 0 2px #ffffff40;transform:rotate(var(--r));animation:wob 3s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(var(--r))}50%{transform:rotate(calc(var(--r) * -1)) translateY(-8px)}}
+/* phone (TikTok panel) */
+.tik .stage{position:absolute;right:200px;top:50%;width:420px;height:870px;margin-top:-435px;perspective:1800px}
+.enter{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.16,1,.3,1);transform:translateY(240px) rotateX(35deg) scale(.85)}
+.tik.show .enter{transform:none}
+.float{position:absolute;inset:0;transform-style:preserve-3d;animation:float 6s ease-in-out infinite;will-change:transform}
+@keyframes float{0%,100%{transform:translateY(0) rotateY(-7deg) rotateZ(0)}50%{transform:translateY(-20px) rotateY(7deg) rotateZ(-1.5deg)}}
+.edge{position:absolute;inset:0;border-radius:68px;background:linear-gradient(90deg,#6b737d,#c8cdd3 50%,#6b737d);transform:translateZ(-14px)}
+.body{position:absolute;inset:0;border-radius:68px;padding:15px;background:linear-gradient(145deg,#f6f7f9,#b2b8c0 30%,#7c848e 60%,#eceef1);box-shadow:inset 0 0 0 2px #ffffffaa,-30px 60px 80px #000c,0 0 90px #22d3ee55}
+.tik .stage{isolation:isolate}.tik .stage:before{z-index:-1;content:'';position:absolute;inset:-30% -50%;background:radial-gradient(closest-side,#22d3ee44,#6366f122 60%,transparent)}
+.btn{position:absolute;width:5px;border-radius:3px;background:#8a929c}
+.screen{position:relative;width:100%;height:100%;border-radius:54px;overflow:hidden;background:#fff;color:#111}
+.glare{position:absolute;top:0;bottom:0;left:-100%;width:100%;background:linear-gradient(115deg,transparent 30%,#ffffff55 50%,transparent 70%);animation:glare 7s ease-in-out infinite;z-index:10;pointer-events:none;will-change:transform}
+@keyframes glare{0%{transform:translateX(0)}35%,100%{transform:translateX(220%)}}
+.island{position:absolute;top:13px;left:50%;width:118px;height:34px;margin-left:-59px;border-radius:20px;background:#000;z-index:9}
+.status{position:absolute;top:15px;left:32px;right:32px;display:flex;justify-content:space-between;font:800 16px Barlow;z-index:8}
+.prof{position:absolute;left:0;right:0;top:0;padding-top:60px;animation:pscroll 12s 2s cubic-bezier(.65,0,.35,1) infinite;will-change:transform}
+@keyframes pscroll{0%,35%{transform:translateY(0)}50%,85%{transform:translateY(-230px)}100%{transform:translateY(0)}}
+.ph{text-align:center;padding:8px 0 12px}
+.avw{position:relative;width:108px;height:108px;margin:4px auto 8px}
+.ring{will-change:transform;position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--accent),#e0f2fe,#6366f1,var(--accent));animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.av{position:absolute;inset:5px;border-radius:50%;overflow:hidden;background:#fff;padding:3px;box-sizing:border-box}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;animation:kb 6s ease-in-out infinite;display:block;will-change:transform}
+@keyframes kb{50%{transform:scale(1.12) rotate(3deg)}}
+.livetag{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);background:var(--accent);color:var(--navy);font:800 12px Barlow;padding:2px 8px;border-radius:5px;border:2px solid #fff;animation:lt 1.6s infinite}
+@keyframes lt{50%{transform:translateX(-50%) scale(1.12)}}
+.hn{font:800 22px Barlow}
+.at{font:500 15px Barlow;color:#777}
+.stats{display:flex;justify-content:center;gap:28px;margin:10px 0;font:500 14px Barlow;color:#777}
+.stats b{display:block;font:800 20px Barlow;color:#111}
+.follow{position:relative;display:inline-block;padding:10px 54px;border-radius:6px;background:var(--accent);color:var(--navy);font:800 18px Barlow;transition:all .3s}
+.follow.done{background:#eee;color:#111}
+.tabs{display:flex;justify-content:space-around;border-bottom:1px solid #eee;font:800 16px Barlow;color:#aaa;padding:10px 0 0}
+.tabs b{color:#111;border-bottom:2px solid #111;padding-bottom:8px}
+.gridp{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.post{position:relative;aspect-ratio:3/4;overflow:hidden;background:#222}
+.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.post .v{position:absolute;left:6px;bottom:5px;display:flex;align-items:center;gap:3px;font:800 15px Barlow;color:#fff;text-shadow:0 1px 4px #000}
+.post .v svg{width:13px;fill:#fff}
+.post.hot:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px var(--accent)}
+.post.hot .v{color:var(--accent)}
+.tap{position:absolute;width:44px;height:44px;border-radius:50%;background:#0b172955;border:3px solid #fff;z-index:12;opacity:0;pointer-events:none}
+.tap.go{animation:tap 1.6s ease forwards}
+@keyframes tap{0%{opacity:0;transform:translate(120px,260px)}30%{opacity:1;transform:none}45%{transform:scale(.75)}60%{transform:scale(1)}100%{opacity:0}}
+.heart{position:absolute;z-index:11;font-size:30px;pointer-events:none;animation:rise 1.6s ease-out forwards}
+@keyframes rise{from{opacity:1;transform:translateY(0) scale(.6)}to{opacity:0;transform:translateY(-160px) scale(1.4) rotate(var(--r))}}
+.callout{position:absolute;right:720px;top:200px;text-align:right;font:900 58px/1 "Barlow Condensed";text-transform:uppercase}
+.callout{text-shadow:0 10px 20px #0b172944}.callout em{box-shadow:0 12px 24px #000a;font-style:normal;background:var(--accent);color:var(--navy);padding:0 12px;display:inline-block;transform:rotate(2deg)}
+.arrow{position:absolute;right:625px;top:328px;width:115px;z-index:6}
+.arrow path{stroke:var(--accent);stroke-width:7;fill:none;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300}
+.tik.show .arrow path{animation:draw 1s .6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ===== vertical (1080x1920) layout: add &v to the URL, e.g. #wait-v ===== */
+html.v,html.v body{width:1080px;height:1920px}
+html.v .b1{left:-300px;top:-200px}html.v .b2{right:-300px;bottom:-100px}
+html.v .sideL{left:0;top:0;width:1080px;height:860px;bottom:auto}
+html.v .sideR{left:0;right:auto;top:800px;width:1080px;height:1120px;bottom:auto}
+html.v .leanL{transform:rotateY(8deg) rotateX(4deg) rotateZ(-1.5deg);transform-origin:0 50%}
+html.v .leanR{transform:rotateY(-8deg) rotateX(3deg) rotateZ(1.5deg);transform-origin:100% 50%}
+html.v .logoWrap{left:80px;top:130px}
+html.v .title{left:80px;top:390px;font-size:190px}
+html.v .live{left:86px;top:730px}
+html.v .stk[style*="left:900px"]{left:820px!important;top:300px!important}
+html.v .stk[style*="left:790px"]{left:760px!important;top:700px!important}
+html.v .web{right:auto;left:50%;margin-left:-310px;top:50%;margin-top:-260px}
+html.v .tik .stage{right:330px}
+html.v .callout{right:780px;top:120px;font-size:52px}
+html.v .arrow{right:700px;top:210px}
+html.v .vig{background:radial-gradient(ellipse 80% 72% at 50% 45%,transparent 45%,#02040899 82%,#020408e6 100%)}
+
+
+/* ===== character ===== */
+.chr{position:absolute;left:830px;bottom:-30px;height:700px;width:436px;z-index:0;pointer-events:none;transform:translateY(120%);transition:transform 1.1s cubic-bezier(.16,1,.3,1) .3s}
+.content:not(.hide) .chr{transform:none}
+.chr .breathe{position:absolute;inset:0;transform-origin:50% 100%;animation:breathe 5s ease-in-out infinite;will-change:transform}
+@keyframes breathe{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(-1.2deg) scale(1.015)}}
+.chr img{position:absolute;left:0;bottom:0;height:100%}
+.chr .ghost{filter:brightness(0) invert(1) sepia(1) saturate(4) hue-rotate(160deg) blur(6px);opacity:.5;transform:translate(10px,-4px)}
+.chr .ghost2{display:none}
+@keyframes ghost{0%,100%{transform:translate(14px,-6px)}50%{transform:translate(22px,-10px)}}
+@keyframes ghost2{0%,100%{transform:translate(-10px,4px)}50%{transform:translate(-16px,6px)}}
+.chr .glitch{filter:drop-shadow(0 0 2px #dbe9ff) drop-shadow(0 0 10px #8fb6ff88)}
+@keyframes glitch{0%,93%,100%{transform:none;opacity:1}94%{transform:translate(8px,0) skewX(6deg);opacity:.85}96%{transform:translate(-6px,2px);opacity:1}98%{transform:translate(3px,-1px) skewX(-4deg)}}
+.chr:before{content:"";position:absolute;left:-40%;right:-40%;bottom:-6%;height:40%;background:radial-gradient(closest-side,#dbe9ff40,#dbe9ff00)}
+/* light sweep across the screen now and then */
+.sweep{position:absolute;top:-10%;bottom:-10%;left:0;width:340px;z-index:35;pointer-events:none;background:linear-gradient(100deg,transparent,#dbe9ff1c 45%,#22d3ee12 55%,transparent);transform:translateX(-500px) skewX(-14deg);animation:sweep 9s 4s cubic-bezier(.6,0,.3,1) infinite;will-change:transform}
+@keyframes sweep{0%{transform:translateX(-500px) skewX(-14deg)}18%,100%{transform:translateX(2400px) skewX(-14deg)}}
+html.v .sweep{animation-name:sweepv}
+@keyframes sweepv{0%{transform:translateX(-500px) skewX(-14deg)}18%,100%{transform:translateX(1500px) skewX(-14deg)}}
+/* vertical tweaks */
+html.v .chr{left:auto;right:-30px;bottom:-40px;height:620px;width:386px}
+html.v .sideR{top:640px;height:1280px}
+html.v .tik .stage{top:595px}
+html.v .callout{right:auto;left:0;width:1080px;top:auto;bottom:50px;text-align:center;font-size:56px;animation:nudge 1.6s ease-in-out infinite}
+html.v .callout:before{content:"▲";display:block;color:var(--accent);font-size:40px;margin-bottom:6px}
+@keyframes nudge{50%{transform:translateY(-12px)}}
+html.v .arrow{display:none}
+html.v .web{top:42%}
+
+/* dark edges */
+.vig{position:absolute;inset:0;z-index:40;pointer-events:none;background:radial-gradient(ellipse 72% 68% at 50% 45%,transparent 45%,#02040899 82%,#020408e6 100%)}
+/* ===== big LF transition ===== */
+.tx{position:absolute;inset:0;z-index:50;pointer-events:none;display:flex;align-items:center;justify-content:center}
+.txBox{position:relative;width:520px;height:490px;perspective:1600px}
+.txSpin{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.65,0,.35,1),opacity .5s ease}
+.tx .part{transition:transform .8s cubic-bezier(.2,1.15,.4,1)}
+.tx .part.l{transform:translateX(-1500px)}
+.tx .part.f{transform:translateX(1500px)}
+.tx.in .part{transform:none}
+.tx.spin .txSpin{transform:rotateY(180deg)}
+.tx.out .txSpin{transform:rotateY(180deg) scale(3.5);opacity:0;transition:transform .6s cubic-bezier(.5,0,.75,0),opacity .5s ease .1s}
+.tx.reset .part,.tx.reset .txSpin{transition:none!important}
+</style></head><body>
+<div class="scene" id="scene"><div class="bg"></div><div class="beam"></div><div class="bokeh"></div><div class="snow s1"></div><div class="ground"></div><div class="grain"></div></div>
+
+<div class="content hide" id="content">
+ <div class="chr"><div class="breathe"><img class="ghost2" src="art/character.png"><img class="ghost" src="art/character.png"><img class="glitch" src="art/character.png"></div></div>
+ <div class="side sideL"><div class="leanL">
+  <div class="logoWrap panel webp">
+    <div class="logo"><div class="rock" id="rock"></div></div>
+    <div class="bio"><div class="k">Link in my bio</div><div class="h">4K editing, <span>made easy</span></div><div class="u">lurffx.com</div></div>
+  </div>
+  <div class="title" id="t"></div>
+  <div class="live"><i></i>LIVE ON TWITCH</div>
+  <div class="stk" style="--r:-8deg;left:900px;top:340px;color:var(--snow)">GG 🎮</div>
+  
+ </div></div>
+
+ <div class="side sideR"><div class="leanR">
+  <div class="web panel webp">
+    <div class="bar"><i></i><i></i><i></i><div class="url">🔒 lurffx.com</div></div>
+    <div class="hero">
+      <div class="mini"><div class="rock" id="rock2"></div></div>
+      <h2>Edit in 4K<br><b>made easy</b></h2>
+      <p>The editing software I use for my clips.</p>
+      <div class="cta">Try LurfFx →</div>
+    </div>
+  </div>
+
+  <div class="tik panel tikp" id="tik">
+   <div class="callout">Peep my <em>TikTok</em></div>
+   <svg class="arrow" viewBox="0 0 130 90"><path d="M5 10 Q70 0 112 62 M112 62 L90 58 M112 62 L115 40"/></svg>
+   <div class="stage"><div class="enter"><div class="float">
+    <div class="edge"></div>
+    <div class="btn" style="left:-4px;top:180px;height:56px"></div>
+    <div class="btn" style="left:-4px;top:256px;height:86px"></div>
+    <div class="btn" style="right:-4px;top:230px;height:104px"></div>
+    <div class="body"><div class="screen" id="screen">
+      <div class="island"></div>
+      <div class="status"><span id="clock">9:41</span><span>▂▄▆ ▮</span></div>
+      <div class="prof">
+        <div class="ph">
+          <div class="avw"><div class="ring"></div><div class="av"><img src="tiktok/avatar.jpg"></div><div class="livetag">LIVE</div></div>
+          <div class="hn">Lurfeee</div><div class="at" id="hn"></div>
+          <div class="stats"><div><b>67</b>Following</div><div><b id="fol">1,205</b>Followers</div><div><b>24.8K</b>Likes</div></div>
+          <span class="follow" id="follow">Follow</span>
+        </div>
+        <div class="tabs"><b>▦ Videos</b><span>♡ Liked</span></div>
+        <div class="gridp" id="gridp"></div>
+      </div>
+      <div class="tap" id="tap"></div>
+      <div class="glare"></div>
+    </div></div>
+   </div></div></div>
+   <div class="stk" style="--r:12deg;right:150px;top:120px;color:var(--accent);z-index:5">NEW ❄️</div>
+  </div>
+ </div></div>
+</div>
+
+<div class="snow s2" style="z-index:33"></div><div class="snow s3" style="z-index:34"></div>
+<div class="sweep"></div>
+<div class="vig"></div>
+<div class="tx" id="tx"><div class="txBox"><div class="txSpin" id="txSpin"></div></div></div>
+
+<script>
+var wait=location.hash.indexOf('wait')>=0;if(/-v|&v|v$/.test(location.hash))document.documentElement.className='v';
+var words=wait?['BE RIGHT','BACK']:['STARTING','SOON'];
+var pathL='M0 0h60v185h145v60H0z',pathF='M85 0h175v60H145v25h100v45H145v40H85z';
+function part(cls,path,front,side,depth){var h='<div class="part '+cls+'">';
+ var st=Math.max(2,Math.round(depth/6));for(var z=-depth;z<=depth;z+=st){if(z+st>depth&&z!==depth){h+='<svg viewBox="0 0 260 245" style="transform:translateZ('+z+'px)"><path fill="'+side+'" d="'+path+'"/></svg>';z=depth-st;continue}h+='<svg viewBox="0 0 260 245" style="transform:translateZ('+z+'px)"><path fill="'+(Math.abs(z)===depth?front:side)+'" d="'+path+'"/></svg>'}
+ return h+'</div>'}
+function logo(d){return part('l',pathL,'#0b1729','#24496a',d)+part('f',pathF,'#22d3ee','#0e8ea3',d)}
+document.getElementById('rock').innerHTML=logo(10);
+document.getElementById('rock2').innerHTML=logo(8);
+document.getElementById('txSpin').innerHTML=logo(24);
+
+// title letters (drop in after the first transition)
+var t=document.getElementById('t'),letters=[];
+words.forEach(function(w){var ln=document.createElement('span');ln.className='ln';
+ w.split('').forEach(function(ch){var s=document.createElement('span');s.textContent=ch===' '?' ':ch;ln.appendChild(s);letters.push(s)});t.appendChild(ln)});
+function dropTitle(){letters.forEach(function(s,i){var d=i*0.06;s.style.animationDelay=d+'s,'+(d+.7)+'s';s.classList.add('in')});
+ setTimeout(function(){setInterval(function(){var s=letters[Math.floor(Math.random()*letters.length)];if(s.textContent===' ')return;s.style.opacity=1;s.style.animation='hit .5s ease-out';setTimeout(function(){s.style.animation='none'},520)},1600)},1500)}
+
+// TikTok phone
+var tikEl=document.getElementById('tik');
+document.getElementById('hn').textContent=HANDLE;
+var eye='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+var g=document.getElementById('gridp'),cells=[];
+POSTS.concat(POSTS).forEach(function(p){var d=document.createElement('div');d.className='post';
+ d.innerHTML='<img src="'+p.img+'"><div class="v">'+eye+'<span>'+p.views+'</span></div>';g.appendChild(d);cells.push({el:d,span:d.querySelector('.v span'),n:parse(p.views)})});
+function parse(s){var m=parseFloat(s);if(/m/i.test(s))m*=1e6;else if(/k/i.test(s))m*=1e3;return m}
+function fmt(n){return n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':Math.round(n)+''}
+setInterval(function(){if(!tikEl.classList.contains('show'))return;cells.forEach(function(c){c.n+=Math.random()*c.n*0.002+1;c.span.textContent=fmt(c.n)})},2000);
+var hi=0;setInterval(function(){if(!tikEl.classList.contains('show'))return;cells.forEach(function(c){c.el.classList.remove('hot')});cells[hi++%6].el.classList.add('hot')},2400);
+var scr=document.getElementById('screen'),tap=document.getElementById('tap'),fb=document.getElementById('follow'),fol=1205;
+function tapFollow(){
+ tap.style.left=(fb.offsetLeft+fb.offsetWidth/2-22)+'px';tap.style.top=(fb.offsetTop+fb.offsetHeight/2-22)+'px';
+ tap.classList.remove('go');void tap.offsetWidth;tap.classList.add('go');
+ setTimeout(function(){fb.classList.add('done');fb.textContent='Following ✓';fol++;document.getElementById('fol').textContent=fol.toLocaleString();
+  for(var i=0;i<6;i++){var h=document.createElement('div');h.className='heart';h.textContent=['🩵','💙','✨','🤍','❄️','🩵'][i];h.style.left=(fb.offsetLeft+Math.random()*fb.offsetWidth)+'px';h.style.top=(fb.offsetTop-10)+'px';h.style.setProperty('--r',(Math.random()*60-30)+'deg');h.style.animationDelay=(i*.07)+'s';scr.appendChild(h);setTimeout(function(x){x.remove()},2000,h)}},650);
+ setTimeout(function(){fb.classList.remove('done');fb.textContent='Follow'},5200)}
+function clk(){var d=new Date();document.getElementById('clock').textContent=(d.getHours()%12||12)+':'+('0'+d.getMinutes()).slice(-2)}clk();setInterval(clk,10000);
+
+// ===== the sequence =====
+var tx=document.getElementById('tx'),content=document.getElementById('content'),scene=document.getElementById('scene');
+var webEls=document.querySelectorAll('.webp');
+function showPanel(which){
+ webEls.forEach(function(e){e.classList.toggle('show',which==='web')});
+ tikEl.classList.toggle('show',which==='tik');
+ if(which==='tik')setTimeout(tapFollow,2200);
+}
+function later(ms,fn){setTimeout(fn,ms)}
+// one LF transition: L+F fly in, (optional middle step), spin 180, blast out
+function transition(middle,done){
+ tx.className='tx reset';void tx.offsetWidth;tx.className='tx';
+ later(30,function(){tx.className='tx in'});
+ later(900,function(){middle&&middle()});
+ later(1300,function(){tx.className='tx in spin'});
+ later(2250,function(){tx.className='tx in spin out'});
+ later(2900,function(){done&&done()});
+}
+var current='web';
+function cycle(){
+ later((current==='web'?WEB_SECONDS:TIKTOK_SECONDS)*1000,function(){
+  content.classList.add('dim');
+  transition(function(){current=current==='web'?'tik':'web';showPanel(current)},function(){content.classList.remove('dim');cycle()});
+ });
+}
+// opening: logo first, then background, spin, out, then the screen
+transition(function(){scene.classList.add('on')},function(){content.classList.remove('hide');showPanel('web');dropTitle();cycle()});
+
+// replay the intro whenever the screen comes back into view (TikTok LIVE Studio keeps the page loaded)
+var wasHidden=false;
+document.addEventListener('visibilitychange',function(){if(document.hidden)wasHidden=true;else if(wasHidden)location.reload()});
+window.addEventListener('obsSourceActiveChanged',function(e){if(e.detail&&e.detail.active===true&&wasHidden)location.reload();if(e.detail&&e.detail.active===false)wasHidden=true});
+</script></body></html>
